@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 2H ECOSYSTEM RULE:
+    // Only allow access to data under 'apps/{appId}'
+    // and ensure the user is authenticated (even anonymously).
+    
+    match /apps/{appId}/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Default Deny All for Root Level
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
